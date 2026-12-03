@@ -96,5 +96,9 @@ export const STATUS_EFFECTS: Record<number, StatusEffect> = {
   101: {
     name: 'Pure Passion: Heirs to the Throne',
     desc: 'Able to do Friendship Training with Heirs to the Throne, and immune to Night Owl and Slacker'
+  },
+  102: {
+    name: 'Pure Passion: Progenitors and Guides',
+    desc: 'Able to do Friendship Training with Progenitors and Guides, and immune to Night Owl and Slacker.'
   }
 }

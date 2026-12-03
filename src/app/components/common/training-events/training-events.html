@@ -3,7 +3,7 @@
     @for (eventGroup of events; track eventGroup.name) {
       @if (eventGroup.events.length > 0) {
         <h4 class="event-type-header">{{ eventGroup.name }}</h4>
-        @for (event of eventGroup.events; track event.name) {
+        @for (event of eventGroup.events; track event) {
           <mat-expansion-panel>
             <mat-expansion-panel-header>
               <mat-panel-title>

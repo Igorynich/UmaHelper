@@ -147,7 +147,10 @@ export enum EventConditionType {
   'obj_race_place' = 'obj_race_place',
   'race_place' = 'race_place',
   'between_dates' = 'between_dates',
-  'or' = 'or'
+  'or' = 'or',
+  'ev_cn_on' = 'ev_cn_on',
+  'gn_race_no_w' = 'gn_race_no_w',
+  'clear_objective' = 'clear_objective'
 }
 
 export interface EventConditionDataType {

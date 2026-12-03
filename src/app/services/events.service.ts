@@ -498,6 +498,22 @@ export class EventsService {
           const racesToWin = Number(numberOfRaces) * Number(percentage) / 100;
           return `Win ${racesToWin} G1 races`;
         }
+        case EventConditionType.gn_race_no_w: {
+          const [conditionType, graded, numberOfRaces] = decoded;
+          return `Win ${numberOfRaces} non-objective graded race(s)`;
+        }
+        case EventConditionType.ev_cn_on: {
+          const [conditionType, eventId, choice] = decoded;
+          const eventsMap: {[key: number]: string} = {
+            501057524: '[A Little Love Story]'
+          };
+          const eventName = eventsMap[Number(eventId)] || 'Unknown Event';
+          return `In the ${eventName} training event, select choice #${choice}`;
+        }
+        case EventConditionType.clear_objective: {
+          const [conditionType, objNumber] = decoded;
+          return `Clear objective #${objNumber}`;
+        }
         case EventConditionType.win_streak_graded: {
           const [conditionType, numberOfRaces] = decoded;
           return `Get a win streak of ${numberOfRaces} G races(G1, G2 or G3)`;
@@ -937,6 +953,23 @@ export class EventsService {
                   value: `Event [${evt}] will occur next turn`
                 };
               }
+              case 'event_unlock': {
+                const evtMap: Record<number, string> = {
+                  501057525: 'Wherever I Go'
+                };
+                const evt = evtMap[Number(reward.d)];
+                if (!evt) {
+                  console.warn('Unknown Event Unlock Reward', reward, event.n);
+                  return {
+                    type: EventRewardType.simpleString,
+                    value: 'Unknown Event Reward'
+                  };
+                }
+                return {
+                  type: EventRewardType.simpleString,
+                  value: `Unlocks event [${evt}]`
+                };
+              }
               case 'stat_not_disabled': {
                 console.warn('CHECK stat_not_disabled Reward', reward, event.n);
                 return {
@@ -1037,6 +1070,24 @@ export class EventsService {
                 return {
                   type: EventRewardType.supportString,
                   value: `--- OR ---`
+                };
+              }
+              case 'rf': {
+                return {
+                  type: EventRewardType.simpleString,
+                  value: `Gain a red fragment`
+                };
+              }
+              case 'bf': {
+                return {
+                  type: EventRewardType.simpleString,
+                  value: `Gain a blue fragment`
+                };
+              }
+              case 'yf': {
+                return {
+                  type: EventRewardType.simpleString,
+                  value: `Gain a yellow fragment`
                 };
               }
               default:
