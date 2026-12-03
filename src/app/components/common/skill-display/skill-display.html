@@ -9,6 +9,9 @@
         <div class="skill-info">
           <div class="skill-name">{{ skill.name_en }}</div>
           <div class="skill-desc">{{ skill.desc_en }}</div>
+          @if (skill.pre_evo?.card_id) {
+            <div class="skill-evo-owner"><app-entity-display [traineeId]="'' + skill.pre_evo?.card_id" [showTraineeVersion]="true"></app-entity-display>'s evolved skill</div>
+          }
         </div>
         <button mat-icon-button class="skill-details-button" (click)="openSkillDialog(skill, skillMap)">
           <mat-icon>more_vert</mat-icon>
@@ -31,5 +34,6 @@
     <div class="spinner"></div>
   </div>
 } @else {
-  <span>Skill Not Found</span>
+  <div style="display: none"></div>
+  <!--<span>Skill Not Found</span>-->
 }

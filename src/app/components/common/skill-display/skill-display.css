@@ -35,6 +35,12 @@
   border: 3px solid #FFD700; /* Golden border */
 }
 
+/* Rarity 6 (Evolved): pink border, golden back*/
+.skill-card.rarity-evolved {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 215, 0, 0.7) 100%);
+  border: 3px solid #FF7EC6;
+}
+
 .skill-icon-wrapper {
   width: 40px;    /* Fixed width for the icon area */
   height: 40px;   /* Fixed height for the icon area */
@@ -64,6 +70,13 @@
   font-size: 0.9em;
   color: #666;
   white-space: normal;
+}
+
+.skill-evo-owner {
+  font-size: 0.9em;
+  color: #666;
+  white-space: normal;
+  font-style: italic;
 }
 
 .skill-details-button {

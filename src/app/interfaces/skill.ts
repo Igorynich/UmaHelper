@@ -4,7 +4,7 @@ export enum Rarity {
   Unique = 3,
   Upgraded_Unique = 4,
   ThreeStar_Unique = 5,
-  Omega_Unique = 6          // named for fun
+  Evolved = 6
 }
 
 export enum SkillType {
@@ -74,6 +74,23 @@ export interface ConditionGroup {
   precondition?: string;
 }
 
+export interface Evo {
+  /** Trainee id: "card_id": 104001**/
+  card_id?: number,
+  /** Skill Ids: "evos": [
+   104001211,
+   104001221
+   ]**/
+  evos?: number[]
+}
+
+export interface PreEvo {
+  /**TraineeId of the initial skill owner "card_id": 101101,**/
+  card_id?: number;
+  /** pre evo SKillId: "old": 201351**/
+  old?: number;
+}
+
 export interface Skill {
   activation: Activation;
   char?: number[];
@@ -84,6 +101,7 @@ export interface Skill {
   desc_tw?: string;
   endesc: string;
   enname: string;
+  evo?: Evo[];
   iconid: number;
   id: number;
   jpdesc: string;
@@ -91,6 +109,7 @@ export interface Skill {
   name_en?: string;
   name_ko?: string;
   name_tw?: string;
+  pre_evo?: PreEvo;
   rarity: Rarity;
   type: string[];
   unreleased?: string[];

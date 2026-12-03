@@ -260,6 +260,8 @@ export class SkillFieldTranslatorPipe implements PipeTransform {
             return 'Upgraded Unique';
           case Rarity.ThreeStar_Unique:
             return 'Max Unique';
+          case Rarity.Evolved:
+            return 'Evolved';
           default:
             return String(value);
         }

@@ -36,6 +36,7 @@ export class EntityDisplay {
   yearId = input<string | number | undefined>(undefined);
   statusEffectId = input<number | undefined>(undefined);
   mode = input<DisplayMode>('text');
+  showTraineeVersion = input<boolean>(false);
 
   // temporary list of umas that are not in database yet
   readonly TEMP_TRAINEES: Record<string, Trainee> = {
@@ -123,7 +124,7 @@ export class EntityDisplay {
     const status = this.statusEffectSignal();
 
     if (trainee) {
-      return trainee.itemData.name_en;
+      return this.showTraineeVersion() ? `${trainee.itemData.name_en} (${trainee.itemData.version || 'original'})` : trainee.itemData.name_en;
     }
     if (supportCard) {
       return supportCard.char_name;

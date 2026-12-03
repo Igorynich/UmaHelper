@@ -74,7 +74,7 @@ export class SkillDialogComponent {
   data: SkillDialogData = inject(MAT_DIALOG_DATA);
   protected readonly dialogRef = inject(MatDialogRef<SkillDialogComponent>);
   // filteredProps: string[];
-  readonly displayedProps = ['desc_en', 'endesc', 'char', 'supCardEvents', 'supCardHints', 'rarity', 'versions', 'activation', 'cost'];
+  readonly displayedProps = ['desc_en', 'endesc', 'char', 'supCardEvents', 'supCardHints', 'rarity', 'evo', 'pre-evo', 'versions', 'activation', 'cost'];
 
   protected readonly SPECIAL_CONDITIONS_SKILLS: SpecialConditionSkills = {
     scalingEffects: {

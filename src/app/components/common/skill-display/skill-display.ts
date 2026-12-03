@@ -13,6 +13,7 @@ import {map} from 'rxjs/operators';
 import {SkillMap} from '../../../interfaces/skill-map';
 import {MatTooltip} from '@angular/material/tooltip';
 import {IKImageDirective} from '@imagekit/angular';
+import {EntityDisplay} from '../entity-display/entity-display';
 
 export enum SkillDisplayMode {
   Full = 'full',
@@ -23,7 +24,7 @@ export enum SkillDisplayMode {
 @Component({
   selector: 'app-skill-display',
   standalone: true,
-  imports: [MatCardModule, MatIconModule, MatIconButton, MatTooltip, IKImageDirective],
+  imports: [MatCardModule, MatIconModule, MatIconButton, MatTooltip, IKImageDirective, EntityDisplay],
   templateUrl: './skill-display.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./skill-display.css']
@@ -76,10 +77,10 @@ export class SkillDisplay {
       return `${baseClass} rarity${raritySuffix}-rare`;
     } else if (rarity === Rarity.Unique) {
       return `${baseClass} rarity${raritySuffix}-unique`;
-    } else if (rarity === Rarity.Upgraded_Unique) {
+    } else if (rarity === Rarity.Upgraded_Unique || rarity === Rarity.ThreeStar_Unique) {
       return `${baseClass} rarity${raritySuffix}-upgraded-unique`;
-    } else if (rarity > Rarity.Upgraded_Unique) {
-      return `${baseClass} rarity${raritySuffix}-unique`;
+    } else if (rarity === Rarity.Evolved) {
+      return `${baseClass} rarity${raritySuffix}-evolved`;
     }
 
     return baseClass;

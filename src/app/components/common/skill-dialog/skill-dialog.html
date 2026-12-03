@@ -73,6 +73,28 @@
               </li>
             }
           }
+          @case ('evo') {
+            @if (data.skill.evo?.length) {
+              <li class=""><strong>Evolutions: </strong>
+                <div>
+                  @for (evolution of data.skill.evo; track evolution.card_id) {
+                    <app-entity-display [traineeId]="evolution.card_id + ''" [showTraineeVersion]="true" mode="img"></app-entity-display>
+                    @for (skillId of evolution.evos; track skillId) {
+                      <app-skill-display [skillId]="skillId" [mode]="SkillDisplayMode.Text"></app-skill-display>
+                    }
+                  }
+                </div>
+              </li>
+            }
+          }
+          @case ('pre-evo') {
+            @let oldSKillId = data.skill.pre_evo?.old;
+            @if (oldSKillId) {
+              <li class=""><strong>Evolved from: </strong>
+                <app-skill-display [skillId]="oldSKillId" [mode]="SkillDisplayMode.Text"></app-skill-display>
+              </li>
+            }
+          }
           @default {
             <li><strong>{{ key | skillKeyTranslator | titlecase }}: </strong> <span
               [innerHTML]="typeof $any(data.skill)[key] === 'object' ? ($any(data.skill)[key] | json) : ($any(data.skill)[key] | skillFieldTranslator:key)"></span>

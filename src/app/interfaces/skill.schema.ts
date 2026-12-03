@@ -15,6 +15,16 @@ const ConditionGroupSchema = z.object({
   precondition: z.string().optional(),
 });
 
+const EvoSchema = z.object({
+  card_id: z.number().optional(),
+  evos: z.array(z.number()).optional()
+});
+
+const PreEvoSchema = z.object({
+  card_id: z.number().optional(),
+  old: z.number().optional()
+});
+
 export const SkillSchema = z.object({
   activation: z.enum(Activation),
   char: z.array(z.number()).optional(),
@@ -25,6 +35,7 @@ export const SkillSchema = z.object({
   desc_tw: z.string().optional(),
   endesc: z.string(),
   enname: z.string(),
+  evo: z.array(EvoSchema).optional(),
   iconid: z.number(),
   id: z.number(),
   jpdesc: z.string(),
@@ -32,6 +43,7 @@ export const SkillSchema = z.object({
   name_en: z.string().optional(),
   name_ko: z.string().optional(),
   name_tw: z.string().optional(),
+  pre_evo: PreEvoSchema.optional(),
   rarity: z.enum(Rarity),
   type: z.array(z.string()),
   unreleased: z.array(z.string()).optional(),
