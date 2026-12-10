@@ -4,6 +4,8 @@ export enum EvolutionConditionType {
   'fan' = 'fan',
   'a_skill' = 'a_skill',
   'stat' = 'stat',
+  'ev_cn_on' = 'ev_cn_on',
+  'dt_gn_race_w' = 'dt_gn_race_w',
 
 }
 
@@ -18,6 +20,10 @@ export interface EvolutionConditionDataType {
   [EvolutionConditionType.fan]: [EvolutionConditionType.fan, number],     // fan amount = [["fan", 150000]]
   /**Have an amount of stat - ex.: Have at least 800 Wit**/
   [EvolutionConditionType.stat]: [EvolutionConditionType.stat, number, number],     // stat id, stat amount = ["stat", 5, 800]
+  /**Get the specified outcome from a training event - ex.: In the [The Academy Is Ours!] training event, get the good outcome**/
+  [EvolutionConditionType.ev_cn_on]: [EvolutionConditionType.ev_cn_on, number, number, number], // event id, choice id, outcome id = ["ev_cn_on", 501043525, 0, 2]
+  /**Win a number of graded races on a surface - ex.: Win any graded Dirt race 3 times**/
+  [EvolutionConditionType.dt_gn_race_w]: [EvolutionConditionType.dt_gn_race_w, string, number, string, number], // terrain, surface id, grade type, number of wins = ["dt_gn_race_w", "trn", 2, "g", 3]
 }
 
 export type EvolutionConditionData<T extends EvolutionConditionType = EvolutionConditionType> = {

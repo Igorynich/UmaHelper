@@ -459,7 +459,8 @@ export class EventsService {
         case EventConditionType.ev: {
           const [conditionType, eventId] = decoded;
           const eventsMap: {[key: number]: string} = {
-            501023520: '[Battle With a Raging Dragon]'
+            501023520: '[Battle With a Raging Dragon]',
+            501043524: '[Let\'s Take over the Academy!]',
           };
           return `Trigger the ${eventsMap[Number(eventId)]} training event`;
         }
