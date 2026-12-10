@@ -3,6 +3,7 @@ import {collection, doc, Firestore, getDoc, getDocs} from '@angular/fire/firesto
 import {from, Observable, shareReplay} from 'rxjs';
 import {Trainee} from '../interfaces/trainee';
 import {map, tap} from 'rxjs/operators';
+import {restoreNestedArrays} from '../utils/helpers';
 
 @Injectable({
   providedIn: 'root'
@@ -82,6 +83,9 @@ export class TraineeService {
 
   private prepareTraineeForDisplay(trainee: any): Trainee {
     // Basic preparation - can be extended later if needed
-    return trainee as Trainee;
+    return {
+      ...trainee,
+      evolutions: restoreNestedArrays(trainee.evolutions)
+    } as Trainee;
   }
 }

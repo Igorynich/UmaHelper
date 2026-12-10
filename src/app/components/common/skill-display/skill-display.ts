@@ -1,5 +1,4 @@
-import { Component, inject, computed, input, booleanAttribute, ChangeDetectionStrategy } from '@angular/core';
-
+import { Component, inject, computed, input, booleanAttribute, ChangeDetectionStrategy, forwardRef, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { Skill, Rarity } from '../../../interfaces/skill';
@@ -14,6 +13,9 @@ import {SkillMap} from '../../../interfaces/skill-map';
 import {MatTooltip} from '@angular/material/tooltip';
 import {IKImageDirective} from '@imagekit/angular';
 import {EntityDisplay} from '../entity-display/entity-display';
+import {EvolutionConditionData} from '../../../interfaces/evolution-conditions';
+import {EvolutionItem} from '../../../interfaces/trainee';
+import {EvolutionConditionPipe} from '../../../pipes/evolution-condition.pipe';
 
 export enum SkillDisplayMode {
   Full = 'full',
@@ -24,7 +26,7 @@ export enum SkillDisplayMode {
 @Component({
   selector: 'app-skill-display',
   standalone: true,
-  imports: [MatCardModule, MatIconModule, MatIconButton, MatTooltip, IKImageDirective, EntityDisplay],
+  imports: [MatCardModule, MatIconModule, MatIconButton, MatTooltip, IKImageDirective, EntityDisplay, EvolutionConditionPipe, forwardRef(() => SkillDisplay)],
   templateUrl: './skill-display.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./skill-display.css']
@@ -33,8 +35,10 @@ export class SkillDisplay {
   skill = input<Skill | undefined>(undefined);
   skillId = input<number | undefined>(undefined);
   mode = input(SkillDisplayMode.Full);
+  evoData = input<EvolutionItem[] | undefined>();
 
   protected SkillDisplayMode = SkillDisplayMode;
+  readonly isEvolutionExpanded = signal(false);
 
   private skillResource = rxResource({
     params: () => ({
@@ -57,6 +61,18 @@ export class SkillDisplay {
   readonly skillSignal = computed(() => {
     return this.skillResource.value()?.skill;
   });
+
+  readonly availableEvolutions = computed(() => {
+    const skillId = this.skillSignal()?.id || this.skillId();
+    if (!skillId) return [];
+
+    return (this.evoData() ?? []).filter(evolution => evolution.old === skillId && evolution.servers.includes('en'));
+  });
+
+  protected conditionAlternatives(group: EvolutionConditionData | EvolutionConditionData[]): EvolutionConditionData[] {
+    if (!group.length) return [];
+    return Array.isArray(group[0]) ? group as EvolutionConditionData[] : [group as EvolutionConditionData];
+  }
 
   readonly skillMapSignal = computed(() => {
     return this.skillResource.value()?.skillMap;

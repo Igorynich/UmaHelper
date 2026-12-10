@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {EvolutionConditionData, EvolutionConditionDataType} from './evolution-conditions';
 
 const TraineeSkillEvoSchema = z.object({
   old: z.number(),
@@ -120,7 +121,27 @@ export const TraineeCharDataSchema = z.object({
   va_zh_tw: z.string(), // Example: "徳井青空"
 });
 
+export const ServerCodeSchema = z.union([
+  z.enum(["ja", "ko", "zh_tw", "en"]),
+  z.string(),
+]);
+
+export const EvolutionConditionSchema = z
+  .tuple([z.string()])
+  .rest(z.unknown())
+  .transform((val) => val as EvolutionConditionData);
+
+export const EvolutionItemSchema = z.object({
+  conditions: z.array(z.union([EvolutionConditionSchema, z.array(EvolutionConditionSchema)])),
+  new: z.number(),
+  old: z.number(),
+  servers: z.array(ServerCodeSchema),
+  future: z.record(z.string(), z.number()).optional(),
+  start: z.number().optional(),
+});
+
 export const TraineeSchema = z.object({
+  evolutions: z.array(EvolutionItemSchema),
   isCharCard: z.boolean(),
   itemData: TraineeItemDataSchema,
   objectiveData: z.array(TraineeObjectiveSchema),

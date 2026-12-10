@@ -1,15 +1,27 @@
 :host {
   display: block;
   max-width: 100%; /* Ensure it doesn't overflow its grid cell */
+  min-width: 0;
 }
 
 .skill-card {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 1rem;
-  padding: 0.5rem;
+  gap: var(--skill-card-gap, 1rem);
+  padding: var(--skill-card-padding, 0.5rem);
   border-radius: 5px;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.skill-card-container {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--skill-card-container-gap, 0.5rem);
+  padding: 0;
+  min-width: 0;
+  max-width: 100%;
   box-sizing: border-box;
 }
 
@@ -49,6 +61,12 @@
   align-items: center;
 }
 
+.skill-icon-section {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
 .skill-icon-wrapper__icon-mode {
   width: 40px;    /* Fixed width for the icon area */
   height: 40px;   /* Fixed height for the icon area */
@@ -59,7 +77,8 @@
 }
 
 .skill-info {
-
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .skill-name {
@@ -70,6 +89,92 @@
   font-size: 0.9em;
   color: #666;
   white-space: normal;
+}
+
+.skill-evolution-toggle {
+  display: inline-flex;
+  align-items: center;
+}
+
+.skill-evolution-button {
+  width: 24px;
+  height: 40px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.9);
+  color: #ad1457;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.skill-evolution-label {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.25px;
+  line-height: 1;
+  transform: rotate(270deg);
+}
+
+.skill-evolution-arrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 12px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.skill-evolution-arrow mat-icon {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+}
+
+.skill-evolution-details {
+  display: grid;
+  gap: 0.5rem;
+  grid-column: 1 / -1;
+  min-width: 0;
+  width: 100%;
+  padding: 0.25rem;
+  box-sizing: border-box;
+}
+
+.skill-evolution-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid rgba(138, 75, 8, 0.3);
+  border-radius: 5px;
+  font-size: 0.9rem;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.skill-evolution-item > div {
+  min-width: 0;
+}
+
+.skill-evolution-item app-skill-display {
+  --skill-card-gap: 0.5rem;
+  --skill-card-padding: 0.25rem;
+  --skill-card-container-gap: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.skill-evolution-conditions {
+  margin: 0.25rem 0;
+  padding-left: 1rem;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
 }
 
 .skill-evo-owner {

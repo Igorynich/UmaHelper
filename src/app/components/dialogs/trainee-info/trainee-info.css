@@ -102,8 +102,9 @@
 
 .skills-container {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.5rem;
+  min-width: 0;
 }
 
 .expand-button, .shrink-button, .close-button {

@@ -1,3 +1,5 @@
+import {EvolutionConditionData} from './evolution-conditions';
+
 export interface TraineeSkillEvo {
   old: number; // Example: 200351
   new: number; // Example: 101502111
@@ -208,7 +210,23 @@ export interface TraineeEvoSkillLoc {
   zh_tw: string[][]; // Example: [["在培育事件「狂奔．福賽馬娘競賽！」中成為福賽馬娘", "基礎能力[持久力]達到600以上"]]
 }
 
+export type ServerCode = "ja" | "ko" | "zh_tw" | "en" | (string & {});
+
+export interface EvolutionItem {
+  conditions: (EvolutionConditionData | EvolutionConditionData[])[];
+  /**evolved skillId**/
+  new: number;
+  /**old(pre-evo) skillId**/
+  old: number;
+  servers: ServerCode[];
+  /**future servers**/
+  future?: Partial<Record<ServerCode, number>>;
+  /**approx start timeline**/
+  start?: number;
+}
+
 export interface Trainee {
+  evolutions: EvolutionItem[];
   isCharCard: boolean; // Example: true     keep?
   itemData: TraineeItemData;    // keep
   // exclude - can be decoded with event service - confirmed, but check for sus Unknown events

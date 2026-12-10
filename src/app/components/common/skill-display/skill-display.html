@@ -2,20 +2,72 @@
   @let skillMap = skillMapSignal();
   @switch (mode()) {
     @case (SkillDisplayMode.Full) {
-      <mat-card [class]="rarityClass()">
-        <div class="skill-icon-wrapper">
-          <img [ikSrc]="'/skills/' + skill.iconid + '.png'" [transformation]="[{'height': '40', 'width': '40'}]">
+      <mat-card class="skill-card-container">
+        <div [class]="rarityClass()">
+          <div class="skill-icon-section">
+            @if (availableEvolutions().length > 0) {
+              <div class="skill-evolution-toggle">
+                <button
+                  mat-icon-button
+                  type="button"
+                  class="skill-evolution-button"
+                  [class.is-expanded]="isEvolutionExpanded()"
+                  [attr.aria-label]="isEvolutionExpanded() ? 'Hide skill evolution details' : 'Show skill evolution details'"
+                  [attr.aria-expanded]="isEvolutionExpanded()"
+                  (click)="isEvolutionExpanded.update(expanded => !expanded)">
+                  <span class="skill-evolution-label" aria-hidden="true">Evo</span>
+                </button>
+              </div>
+            }
+            <div class="skill-icon-wrapper">
+              <img [ikSrc]="'/skills/' + skill.iconid + '.png'" [transformation]="[{'height': '40', 'width': '40'}]">
+            </div>
+          </div>
+          <div class="skill-info">
+            <div class="skill-name">{{ skill.name_en }}</div>
+            <div class="skill-desc">{{ skill.desc_en }}</div>
+            @if (skill.pre_evo?.card_id) {
+              <div class="skill-evo-owner"><app-entity-display [traineeId]="'' + skill.pre_evo?.card_id" [showTraineeVersion]="true"></app-entity-display>'s evolved skill</div>
+            }
+          </div>
+          <button mat-icon-button class="skill-details-button" (click)="openSkillDialog(skill, skillMap)">
+            <mat-icon>more_vert</mat-icon>
+          </button>
         </div>
-        <div class="skill-info">
-          <div class="skill-name">{{ skill.name_en }}</div>
-          <div class="skill-desc">{{ skill.desc_en }}</div>
-          @if (skill.pre_evo?.card_id) {
-            <div class="skill-evo-owner"><app-entity-display [traineeId]="'' + skill.pre_evo?.card_id" [showTraineeVersion]="true"></app-entity-display>'s evolved skill</div>
-          }
-        </div>
-        <button mat-icon-button class="skill-details-button" (click)="openSkillDialog(skill, skillMap)">
-          <mat-icon>more_vert</mat-icon>
-        </button>
+        @if (availableEvolutions().length > 0 && isEvolutionExpanded()) {
+          <section class="skill-evolution-details" aria-label="Skill evolution details">
+            <button
+              type="button"
+              class="skill-evolution-arrow"
+              aria-label="Collapse skill evolution details"
+              (click)="isEvolutionExpanded.set(false)">
+              <mat-icon aria-hidden="true">keyboard_arrow_down</mat-icon>
+            </button>
+            @for (evolution of availableEvolutions(); track evolution.new) {
+              <div class="skill-evolution-item">
+                <div>
+                  <strong>Conditions</strong>
+                  <ol class="skill-evolution-conditions">
+                    @for (conditionGroup of evolution.conditions; track $index) {
+                      <li>
+                      @for (condition of conditionAlternatives(conditionGroup); track $index) {
+                        @if (!$first) {
+                          <strong> or </strong>
+                        }
+                        <span>{{ condition | evolutionCondition }}</span>
+                      }
+                      </li>
+                    }
+                  </ol>
+                </div>
+                <div>
+                  <strong>Evolved Skill</strong>
+                  <app-skill-display [skillId]="evolution.new" [mode]="SkillDisplayMode.Full"></app-skill-display>
+                </div>
+              </div>
+            }
+          </section>
+        }
       </mat-card>
     }
     @case (SkillDisplayMode.Text) {

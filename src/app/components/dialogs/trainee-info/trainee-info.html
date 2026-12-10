@@ -129,7 +129,7 @@
         <h3>Awakening Skills</h3>
         <div class="skills-container">
           @for(skill of awakeningSkills(); track skill.id) {
-            <app-skill-display [skill]="skill"></app-skill-display>
+            <app-skill-display [skill]="skill" [evoData]="evolutions()"></app-skill-display>
           }
         </div>
       </div>

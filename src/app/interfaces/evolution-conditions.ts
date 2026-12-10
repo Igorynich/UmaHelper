@@ -1,0 +1,27 @@
+export enum EvolutionConditionType {
+  'win_all' = 'win_all',
+  'e_skill' = 'e_skill',
+  'fan' = 'fan',
+  'a_skill' = 'a_skill',
+  'stat' = 'stat',
+
+}
+
+export interface EvolutionConditionDataType {
+  /**Win all of those races**/
+  [EvolutionConditionType.win_all]: [EvolutionConditionType.win_all, number[]],     // raceIds array = ["win_all", [100501, 101001, 101501]]
+  /**Get a number of skills by type - ex.: Get at least 2 Acceleration-type skills**/
+  [EvolutionConditionType.e_skill]: [EvolutionConditionType.e_skill, string, number],     // skill type, number of skills = ["e_skill", "accel", 2]
+  /**Get a number of skills based on aptitude - ex.: Get at least 4 skills for End aptitude**/
+  [EvolutionConditionType.a_skill]: [EvolutionConditionType.a_skill, string, number, number],     // aptitude type, aptitudeId, number of skills = ["a_skill", "strat", 4, 4]
+  /**Have an amount of fans - ex.: Have at least 150000 fans**/
+  [EvolutionConditionType.fan]: [EvolutionConditionType.fan, number],     // fan amount = [["fan", 150000]]
+  /**Have an amount of stat - ex.: Have at least 800 Wit**/
+  [EvolutionConditionType.stat]: [EvolutionConditionType.stat, number, number],     // stat id, stat amount = ["stat", 5, 800]
+}
+
+export type EvolutionConditionData<T extends EvolutionConditionType = EvolutionConditionType> = {
+  [K in T]: K extends keyof EvolutionConditionDataType
+    ? EvolutionConditionDataType[K]
+    : [string, ...unknown[]];
+}[T];

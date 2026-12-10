@@ -253,8 +253,8 @@ export class AdminService {
   }
 
   private prepareTraineeForUpload(trainee: Trainee): any {
-    const { isCharCard, itemData, objectiveData, charData, ...rest } = trainee;
-    return { isCharCard, itemData, objectiveData, charData };
+    const { evolutions, isCharCard, itemData, objectiveData, charData, ...rest } = trainee;
+    return { evolutions: cleanNestedArrays(evolutions), isCharCard, itemData, objectiveData, charData };
   }
 
   private deepDiff(obj1: any, obj2: any): any {

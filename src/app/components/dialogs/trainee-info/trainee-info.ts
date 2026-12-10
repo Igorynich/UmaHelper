@@ -50,6 +50,7 @@ export class TraineeInfo {
   protected readonly name = computed(() => this.trainee().itemData.name_en);
   protected readonly version = computed(() => this.trainee().itemData.version);
   protected readonly imageUrl = computed(() => this.traineeService.getTraineeImageUrl(this.trainee()));
+  protected readonly evolutions = computed(() => this.trainee().evolutions);
 
   protected readonly uniqueSkillsResource = rxResource({
     params: () => ({ skillIds: this.trainee().itemData.skills_unique }),
