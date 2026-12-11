@@ -54,7 +54,10 @@
                         @if (!$first) {
                           <strong> or </strong>
                         }
-                        <span>{{ condition | evolutionCondition }}</span>
+                        <ng-container
+                          [ngTemplateOutlet]="evoConditions"
+                          [ngTemplateOutletContext]="{ $implicit: condition }">
+                        </ng-container>
                       }
                       </li>
                     }
@@ -89,3 +92,21 @@
   <div style="display: none"></div>
   <!--<span>Skill Not Found</span>-->
 }
+
+<ng-template #evoConditions let-condition>
+  @let conditionType = condition[0];
+  @if (conditionType) {
+    @switch (conditionType) {
+      @case (EvolutionConditionType.skill) {
+        @let skillId = condition[1];
+        Have the <app-skill-display [skillId]="skillId" [mode]="SkillDisplayMode.Text" style="font-size: small;display: inline;"></app-skill-display> skill
+      }
+      @default {
+        <span>{{ condition | evolutionCondition }}</span>
+      }
+    }
+
+  } @else {
+    -
+  }
+</ng-template>

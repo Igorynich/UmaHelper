@@ -31,11 +31,17 @@ export class EvolutionConditionPipe implements PipeTransform {
   };
 
   private readonly EVENT_NAMES: Record<number, string> = {
-    501043525: '[The Academy Is Ours!]'
+    501043525: '[The Academy Is Ours!]',
+    501066524: '[Turbo Engines Know No Limits!]'
   };
 
-  private readonly EVENT_OUTCOME_NAMES: Record<number, string> = {
-    0: 'good outcome'
+  private readonly EVENT_OUTCOME_NAMES: Record<number, Record<number, string>> = {
+    0: {
+      // just choice #
+    },
+    2: {
+      0: 'good outcome'
+    },
   };
 
   transform(condition: EvolutionConditionData): string {
@@ -68,10 +74,11 @@ export class EvolutionConditionPipe implements PipeTransform {
       case EvolutionConditionType.ev_cn_on: {
         console.warn('EvolutionConditionType.ev_cn_on:', condition);
         const eventId = condition[1];
-        const outcomeId = condition[2];
+        const choiceId = condition[2];
+        const outcomeId = condition[3];
         const eventName = this.EVENT_NAMES[eventId] ?? `Event ${eventId}`;
-        const outcomeName = this.EVENT_OUTCOME_NAMES[outcomeId] ?? `outcome ${outcomeId}`;
-        return `In the ${eventName} training event, get the ${outcomeName}`;
+        const outcomeString = outcomeId === 0 ? `select choice #${choiceId}` : `get the ${this.EVENT_OUTCOME_NAMES[choiceId] ?? choiceId}`;
+        return `In the ${eventName} training event, ${outcomeString}`;
       }
       case EvolutionConditionType.dt_gn_race_w: {
         const surfaceId = condition[2];
@@ -80,7 +87,15 @@ export class EvolutionConditionPipe implements PipeTransform {
         const winLabel = numberOfWins === 1 ? 'time' : 'times';
         return `Win any graded ${surfaceName} race ${numberOfWins} ${winLabel}`;
       }
+      case EvolutionConditionType.s_gn_race_w: {
+        const strategyId: number = condition[1] as number;
+        const numberOfWins = condition[3];
+        const strategyName = this.APTITUDE_TYPE_NAMES['strat'][strategyId] ?? `strategy ${strategyId}`;
+        const winLabel = numberOfWins === 1 ? 'time' : 'times';
+        return `Win any graded race as ${strategyName} ${numberOfWins} ${winLabel}`;
+      }
       default:
+        console.warn('Unknown evo condition:', condition);
         return `Unknown condition: ${condition[0]}`;
     }
   }

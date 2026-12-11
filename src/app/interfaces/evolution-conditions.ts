@@ -6,6 +6,8 @@ export enum EvolutionConditionType {
   'stat' = 'stat',
   'ev_cn_on' = 'ev_cn_on',
   'dt_gn_race_w' = 'dt_gn_race_w',
+  'skill' = 'skill',
+  's_gn_race_w' = 's_gn_race_w',
 
 }
 
@@ -24,6 +26,10 @@ export interface EvolutionConditionDataType {
   [EvolutionConditionType.ev_cn_on]: [EvolutionConditionType.ev_cn_on, number, number, number], // event id, choice id, outcome id = ["ev_cn_on", 501043525, 0, 2]
   /**Win a number of graded races on a surface - ex.: Win any graded Dirt race 3 times**/
   [EvolutionConditionType.dt_gn_race_w]: [EvolutionConditionType.dt_gn_race_w, string, number, string, number], // terrain, surface id, grade type, number of wins = ["dt_gn_race_w", "trn", 2, "g", 3]
+  /**Win a number of graded races using a strategy - ex.: Win any graded race as Front Runner 3 times**/
+  [EvolutionConditionType.s_gn_race_w]: [EvolutionConditionType.s_gn_race_w, number, string, number], // strategyId, grade type, number of wins = ['s_gn_race_w', 1, 'g', 3]
+  /**Have a skill - ex.: Have the Runaway skill**/
+  [EvolutionConditionType.skill]: [EvolutionConditionType.skill, number],     // skill id = ['skill', 202051]
 }
 
 export type EvolutionConditionData<T extends EvolutionConditionType = EvolutionConditionType> = {
