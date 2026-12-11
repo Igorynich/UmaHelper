@@ -2,6 +2,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 import {EvolutionConditionData, EvolutionConditionType} from '../interfaces/evolution-conditions';
 import {RACES} from '../interfaces/races';
 import {SURFACE} from '../interfaces/surface';
+import {DISTANCE} from '../interfaces/distance';
 
 @Pipe({
   name: 'evolutionCondition',
@@ -32,7 +33,9 @@ export class EvolutionConditionPipe implements PipeTransform {
 
   private readonly EVENT_NAMES: Record<number, string> = {
     501043525: '[The Academy Is Ours!]',
-    501066524: '[Turbo Engines Know No Limits!]'
+    501066524: '[Turbo Engines Know No Limits!]',
+    501027801: '[White Day Tingles]',
+    501031801: '[Thanks for Dinner]'
   };
 
   private readonly EVENT_OUTCOME_NAMES: Record<number, Record<number, string>> = {
@@ -42,9 +45,13 @@ export class EvolutionConditionPipe implements PipeTransform {
     2: {
       0: 'good outcome'
     },
+    3: {
+      0: 'best outcome'
+    },
   };
 
   transform(condition: EvolutionConditionData): string {
+    console.log('EvoCondition', condition);
     switch (condition[0]) {
       case EvolutionConditionType.win_all: {
         const raceIds = condition[1];
@@ -77,15 +84,36 @@ export class EvolutionConditionPipe implements PipeTransform {
         const choiceId = condition[2];
         const outcomeId = condition[3];
         const eventName = this.EVENT_NAMES[eventId] ?? `Event ${eventId}`;
-        const outcomeString = outcomeId === 0 ? `select choice #${choiceId}` : `get the ${this.EVENT_OUTCOME_NAMES[choiceId] ?? choiceId}`;
+        const outcomeString = outcomeId === 0 ? `select choice #${choiceId}` : `get the ${this.EVENT_OUTCOME_NAMES[outcomeId][choiceId] ?? choiceId}`;
         return `In the ${eventName} training event, ${outcomeString}`;
       }
       case EvolutionConditionType.dt_gn_race_w: {
-        const surfaceId = condition[2];
+        const conditionTypeId = condition[1];
+        const conditionId = condition[2];
+        const grade = condition[3];
         const numberOfWins = condition[4];
-        const surfaceName = SURFACE[surfaceId] ?? `surface ${surfaceId}`;
+        let conditionName = '';
+        switch (conditionTypeId) {
+          case 'trn':
+            conditionName = SURFACE[conditionId] ?? `surface ${conditionId}`;
+            break;
+          case 'dist':
+            conditionName = DISTANCE[conditionId] ?? `distance ${conditionId}`;
+            break;
+          default:
+            console.warn('Unknown EvolutionConditionType.dt_gn_race_w:', condition);
+        }
+        let gradeName = '';
+        switch (grade) {
+          case 'g':
+            gradeName = 'graded';
+            break;
+          case 100:
+            gradeName = 'G1';
+            break;
+        }
         const winLabel = numberOfWins === 1 ? 'time' : 'times';
-        return `Win any graded ${surfaceName} race ${numberOfWins} ${winLabel}`;
+        return `Win any ${gradeName} ${conditionName} race ${numberOfWins} ${winLabel}`;
       }
       case EvolutionConditionType.s_gn_race_w: {
         const strategyId: number = condition[1] as number;

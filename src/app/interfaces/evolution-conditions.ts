@@ -24,8 +24,8 @@ export interface EvolutionConditionDataType {
   [EvolutionConditionType.stat]: [EvolutionConditionType.stat, number, number],     // stat id, stat amount = ["stat", 5, 800]
   /**Get the specified outcome from a training event - ex.: In the [The Academy Is Ours!] training event, get the good outcome**/
   [EvolutionConditionType.ev_cn_on]: [EvolutionConditionType.ev_cn_on, number, number, number], // event id, choice id, outcome id = ["ev_cn_on", 501043525, 0, 2]
-  /**Win a number of graded races on a surface - ex.: Win any graded Dirt race 3 times**/
-  [EvolutionConditionType.dt_gn_race_w]: [EvolutionConditionType.dt_gn_race_w, string, number, string, number], // terrain, surface id, grade type, number of wins = ["dt_gn_race_w", "trn", 2, "g", 3]
+  /**Win a number of graded races by condition - ex.: Win any graded Dirt race 3 times**/
+  [EvolutionConditionType.dt_gn_race_w]: [EvolutionConditionType.dt_gn_race_w, string, number, string | number, number], // condition type id, surface id, grade type, number of wins = ["dt_gn_race_w", "trn", 2, "g", 3] or ['dt_gn_race_w', 'dist', 2, 100, 3]
   /**Win a number of graded races using a strategy - ex.: Win any graded race as Front Runner 3 times**/
   [EvolutionConditionType.s_gn_race_w]: [EvolutionConditionType.s_gn_race_w, number, string, number], // strategyId, grade type, number of wins = ['s_gn_race_w', 1, 'g', 3]
   /**Have a skill - ex.: Have the Runaway skill**/
