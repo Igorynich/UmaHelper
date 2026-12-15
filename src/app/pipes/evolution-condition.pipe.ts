@@ -28,14 +28,16 @@ export class EvolutionConditionPipe implements PipeTransform {
       2: 'Pace Chaser',
       3: 'Late Surger',
       4: 'End Closer'
-    }
+    },
+    dist: DISTANCE
   };
 
   private readonly EVENT_NAMES: Record<number, string> = {
     501043525: '[The Academy Is Ours!]',
     501066524: '[Turbo Engines Know No Limits!]',
     501027801: '[White Day Tingles]',
-    501031801: '[Thanks for Dinner]'
+    501031801: '[Thanks for Dinner]',
+    501085524: '[Leave No Flaw Exposed]'
   };
 
   private readonly EVENT_OUTCOME_NAMES: Record<number, Record<number, string>> = {
@@ -43,7 +45,8 @@ export class EvolutionConditionPipe implements PipeTransform {
       // just choice #
     },
     2: {
-      0: 'good outcome'
+      0: 'good outcome',
+      1: 'good outcome after selecting choice #1'
     },
     3: {
       0: 'best outcome'
