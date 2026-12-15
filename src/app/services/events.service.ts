@@ -260,6 +260,18 @@ export class EventsService {
         const strategyName: string = STRATEGY[strategyId];
         return `Use the ${strategyName} strategy`;
       },
+      rival_strengthened: (rewardData: any[]) => {
+        const rivalId: number = Number(rewardData[1]);
+        const traineesMap: { [key: number]: string } = {
+          1093: 'K.S.Miracle'
+        };
+        const rivalName: string = traineesMap[rivalId];
+        return `${rivalName} is strengthened`;
+      },
+      win_by_lengths: (rewardData: any[]) => {
+        const amount: number = rewardData[1];
+        return `Win by at least ${amount} lengths`;
+      },
     };
 
     const eventConditionsMapFn = (c: string): EventConditionData => {
@@ -900,6 +912,17 @@ export class EventsService {
                 return {
                   type: EventRewardType.simpleString,
                   value: `Energy ${energy}, 1 Random Stat ${Number(randomStat) > 0 ? '+' : ''}${randomStat}, Skill Points ${Number(skillPoints) > 0 ? '+' : ''}${skillPoints}`    // mb make a type for array of rewards?
+                };
+              }
+              case 'rh': {    // harder race
+                const raceId: number = reward.d as number;
+                if (!raceId) {
+                  console.warn(`Unknown Race Hardened Reward`, reward, event.n);
+                }
+                const raceName: string = RACES.find(r => r.id === raceId)?.name_en || 'Unknown Race';
+                return {
+                  type: EventRewardType.simpleString,
+                  value: `Increased difficulty of ${raceName}`
                 };
               }
               case 'hp': {

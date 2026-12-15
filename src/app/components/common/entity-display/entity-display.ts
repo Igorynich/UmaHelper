@@ -40,11 +40,11 @@ export class EntityDisplay {
 
   // temporary list of umas that are not in database yet
   readonly TEMP_TRAINEES: Record<string, Trainee> = {
-    '108501': {
+    /*'108501': {
       itemData: {
         name_en: 'Daiichi Ruby'
       }
-    } as Trainee
+    } as Trainee*/
   };
 
   protected entityResource: ResourceRef<Trainee | SupportCard | Race | StatusEffect| null | undefined> = rxResource({
