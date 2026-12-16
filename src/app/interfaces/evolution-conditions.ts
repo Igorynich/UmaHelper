@@ -9,7 +9,8 @@ export enum EvolutionConditionType {
   'skill' = 'skill',
   's_gn_race_w' = 's_gn_race_w',
   'ev' = 'ev',
-  'race_w2' = 'race_w2'
+  'race_w2' = 'race_w2',
+  'gn_race_w' = 'gn_race_w',
 }
 
 export interface EvolutionConditionDataType {
@@ -29,6 +30,8 @@ export interface EvolutionConditionDataType {
   [EvolutionConditionType.dt_gn_race_w]: [EvolutionConditionType.dt_gn_race_w, string, number, string | number, number], // condition type id, surface id, grade type, number of wins = ["dt_gn_race_w", "trn", 2, "g", 3] or ['dt_gn_race_w', 'dist', 2, 100, 3]
   /**Win a number of graded races using a strategy - ex.: Win any graded race as Front Runner 3 times**/
   [EvolutionConditionType.s_gn_race_w]: [EvolutionConditionType.s_gn_race_w, number, string | number, number], // strategyId, grade type, number of wins = ['s_gn_race_w', 1, 'g', 3]
+  /**Win a number of graded races - ex.: Win any G1 race 2 times**/
+  [EvolutionConditionType.gn_race_w]: [EvolutionConditionType.gn_race_w, string | number, number], // grade type, number of wins = ['gn_race_w', 100, 2]
   /**Have a skill - ex.: Have the Runaway skill**/
   [EvolutionConditionType.skill]: [EvolutionConditionType.skill, number],     // skill id = ['skill', 202051]
   /**Trigger an event - ex.: Trigger the 「Tarumae's Tour Rehearsal」 training event**/

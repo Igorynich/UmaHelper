@@ -41,7 +41,8 @@ export class EvolutionConditionPipe implements PipeTransform {
     501085524: '[Leave No Flaw Exposed]',
     501065528: '[Fruit Sandwich Party Day ★]',
     501099524: '[Tarumae\'s Tour Rehearsal]',
-    501067800: '[Year-End Cleaning Detail]'
+    501067800: '[Year-End Cleaning Detail]',
+    501068800: '[Our Differences Bring Us Closer]'
   };
 
   private readonly EVENT_OUTCOME_NAMES: Record<number, Record<number, string>> = {
@@ -138,6 +139,21 @@ export class EvolutionConditionPipe implements PipeTransform {
         }
         const winLabel = numberOfWins === 1 ? 'time' : 'times';
         return `Win any ${gradeName} race as ${strategyName} ${numberOfWins} ${winLabel}`;
+      }
+      case EvolutionConditionType.gn_race_w: {
+        const grade = condition[1];
+        const numberOfWins = condition[2];
+        let gradeName = '';
+        switch (grade) {
+          case 'g':
+            gradeName = 'graded';
+            break;
+          case 100:
+            gradeName = 'G1';
+            break;
+        }
+        const winLabel = numberOfWins === 1 ? 'time' : 'times';
+        return `Win any ${gradeName} race ${numberOfWins} ${winLabel}`;
       }
       case EvolutionConditionType.ev: {
         const eventId = condition[1];
