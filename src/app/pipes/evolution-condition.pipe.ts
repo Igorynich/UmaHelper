@@ -40,7 +40,8 @@ export class EvolutionConditionPipe implements PipeTransform {
     501031801: '[Thanks for Dinner]',
     501085524: '[Leave No Flaw Exposed]',
     501065528: '[Fruit Sandwich Party Day ★]',
-    501099524: '[Tarumae\'s Tour Rehearsal]'
+    501099524: '[Tarumae\'s Tour Rehearsal]',
+    501067800: '[Year-End Cleaning Detail]'
   };
 
   private readonly EVENT_OUTCOME_NAMES: Record<number, Record<number, string>> = {

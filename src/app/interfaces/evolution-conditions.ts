@@ -9,6 +9,7 @@ export enum EvolutionConditionType {
   'skill' = 'skill',
   's_gn_race_w' = 's_gn_race_w',
   'ev' = 'ev',
+  'race_w2' = 'race_w2'
 }
 
 export interface EvolutionConditionDataType {
@@ -32,6 +33,8 @@ export interface EvolutionConditionDataType {
   [EvolutionConditionType.skill]: [EvolutionConditionType.skill, number],     // skill id = ['skill', 202051]
   /**Trigger an event - ex.: Trigger the 「Tarumae's Tour Rehearsal」 training event**/
   [EvolutionConditionType.ev]: [EvolutionConditionType.ev, number],     // event id = ['ev', 501099524]
+  /**Win a race twice - ex.: Win the Arima Kinen twice**/
+  [EvolutionConditionType.race_w2]: [EvolutionConditionType.race_w2, number],     // race id = ['race_w2', 102301]
 }
 
 export type EvolutionConditionData<T extends EvolutionConditionType = EvolutionConditionType> = {

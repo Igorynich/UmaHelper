@@ -101,6 +101,10 @@
         @let skillId = condition[1];
         Have the <app-skill-display [skillId]="skillId" [mode]="SkillDisplayMode.Text" style="font-size: small;display: inline;"></app-skill-display> skill
       }
+      @case (EvolutionConditionType.race_w2) {
+        @let raceId = condition[1];
+        Win the <app-entity-display [raceId]="raceId"></app-entity-display> twice
+      }
       @default {
         <span>{{ condition | evolutionCondition }}</span>
       }
