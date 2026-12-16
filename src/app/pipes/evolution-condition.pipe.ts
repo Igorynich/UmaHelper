@@ -37,7 +37,8 @@ export class EvolutionConditionPipe implements PipeTransform {
     501066524: '[Turbo Engines Know No Limits!]',
     501027801: '[White Day Tingles]',
     501031801: '[Thanks for Dinner]',
-    501085524: '[Leave No Flaw Exposed]'
+    501085524: '[Leave No Flaw Exposed]',
+    501065528: '[Fruit Sandwich Party Day ★]'
   };
 
   private readonly EVENT_OUTCOME_NAMES: Record<number, Record<number, string>> = {
@@ -120,10 +121,20 @@ export class EvolutionConditionPipe implements PipeTransform {
       }
       case EvolutionConditionType.s_gn_race_w: {
         const strategyId: number = condition[1] as number;
+        const grade = condition[2];
         const numberOfWins = condition[3];
         const strategyName = this.APTITUDE_TYPE_NAMES['strat'][strategyId] ?? `strategy ${strategyId}`;
+        let gradeName = '';
+        switch (grade) {
+          case 'g':
+            gradeName = 'graded';
+            break;
+          case 100:
+            gradeName = 'G1';
+            break;
+        }
         const winLabel = numberOfWins === 1 ? 'time' : 'times';
-        return `Win any graded race as ${strategyName} ${numberOfWins} ${winLabel}`;
+        return `Win any ${gradeName} race as ${strategyName} ${numberOfWins} ${winLabel}`;
       }
       default:
         console.warn('Unknown evo condition:', condition);
