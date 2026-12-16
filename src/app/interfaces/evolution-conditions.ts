@@ -8,7 +8,7 @@ export enum EvolutionConditionType {
   'dt_gn_race_w' = 'dt_gn_race_w',
   'skill' = 'skill',
   's_gn_race_w' = 's_gn_race_w',
-
+  'ev' = 'ev',
 }
 
 export interface EvolutionConditionDataType {
@@ -30,6 +30,8 @@ export interface EvolutionConditionDataType {
   [EvolutionConditionType.s_gn_race_w]: [EvolutionConditionType.s_gn_race_w, number, string | number, number], // strategyId, grade type, number of wins = ['s_gn_race_w', 1, 'g', 3]
   /**Have a skill - ex.: Have the Runaway skill**/
   [EvolutionConditionType.skill]: [EvolutionConditionType.skill, number],     // skill id = ['skill', 202051]
+  /**Trigger an event - ex.: Trigger the 「Tarumae's Tour Rehearsal」 training event**/
+  [EvolutionConditionType.ev]: [EvolutionConditionType.ev, number],     // event id = ['ev', 501099524]
 }
 
 export type EvolutionConditionData<T extends EvolutionConditionType = EvolutionConditionType> = {

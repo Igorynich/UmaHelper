@@ -29,7 +29,8 @@ export class EvolutionConditionPipe implements PipeTransform {
       3: 'Late Surger',
       4: 'End Closer'
     },
-    dist: DISTANCE
+    dist: DISTANCE,
+    trn: SURFACE
   };
 
   private readonly EVENT_NAMES: Record<number, string> = {
@@ -38,7 +39,8 @@ export class EvolutionConditionPipe implements PipeTransform {
     501027801: '[White Day Tingles]',
     501031801: '[Thanks for Dinner]',
     501085524: '[Leave No Flaw Exposed]',
-    501065528: '[Fruit Sandwich Party Day ★]'
+    501065528: '[Fruit Sandwich Party Day ★]',
+    501099524: '[Tarumae\'s Tour Rehearsal]'
   };
 
   private readonly EVENT_OUTCOME_NAMES: Record<number, Record<number, string>> = {
@@ -135,6 +137,11 @@ export class EvolutionConditionPipe implements PipeTransform {
         }
         const winLabel = numberOfWins === 1 ? 'time' : 'times';
         return `Win any ${gradeName} race as ${strategyName} ${numberOfWins} ${winLabel}`;
+      }
+      case EvolutionConditionType.ev: {
+        const eventId = condition[1];
+        const eventName = this.EVENT_NAMES[eventId] ?? `event ${eventId}`;
+        return `Trigger the ${eventName} training event`;
       }
       default:
         console.warn('Unknown evo condition:', condition);
