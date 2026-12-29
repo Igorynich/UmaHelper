@@ -74,6 +74,11 @@ export const STATUS_EFFECTS: Record<number, StatusEffect> = {
     name: 'Not Ready',
     desc: 'Random chance to lower energy by 5 after a race long as the condition persists'
   },
+  20: {
+    name: 'Legs of Glass',
+    desc: 'Can shine in objective races as long as not afflicted by the Bad Practice condition, but will build up fatigue in her legs if racing continuously.' +
+      'Participating in a race two turns in a row will cause the loss of 10 energy and trigger the Bad Practice condition. Doesn\'t apply if the second race is an objective race.'
+  },
   // Copano Rickey In the Circle of Light
   21: {
     name: 'Ominous Portent',

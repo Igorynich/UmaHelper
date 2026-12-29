@@ -245,6 +245,11 @@ export class EventsService {
         // Get a Win Streak of 7+ G1 races as Front Runner
         return `Win ${racesToWin} G1 races as ${strategyName}`;
       },
+      gn_race_w: (rewardData: any[]) => {
+      const raceGrade = rewardData[1];   // 100 for G1?
+      const racesToWin = rewardData[2];
+      return `Win ${racesToWin} G1 races`;
+    },
       race_w2: (rewardData: any[]) => {
         const raceId: number = rewardData[1];
         const raceName: string = RACES.find(race => Number(race.id) === Number(raceId))?.name_en || 'Unknown Race';

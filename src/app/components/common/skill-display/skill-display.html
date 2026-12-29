@@ -105,6 +105,19 @@
         @let raceId = condition[1];
         Win the <app-entity-display [raceId]="raceId"></app-entity-display> twice
       }
+      @case (EvolutionConditionType.win_all) {
+        @let raceIdsWithYears = condition[1];
+        Win the following races:
+        @for (raceIdWithYear of raceIdsWithYears; track raceIdWithYear) {
+          @let raceYearArr = raceIdWithYear.toString().indexOf('|') > -1 ? raceIdWithYear.split('|') : [raceIdWithYear, ''];
+          @let raceId = raceYearArr[0];
+          @let yearId = raceYearArr[1];
+          <app-entity-display [raceId]="raceId" [yearId]="yearId"></app-entity-display> @if (!$last) {
+            <span>, </span>
+          }
+        }
+
+      }
       @default {
         <span>{{ condition | evolutionCondition }}</span>
       }

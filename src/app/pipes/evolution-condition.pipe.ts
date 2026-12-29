@@ -19,7 +19,9 @@ export class EvolutionConditionPipe implements PipeTransform {
 
   private readonly SKILL_TYPE_NAMES: Record<string, string> = {
     accel: 'Acceleration',
-    green: 'Green'
+    green: 'Green',
+    reco: 'Recovery',
+    speed: 'Speed',
   };
 
   private readonly APTITUDE_TYPE_NAMES: Record<string, Record<number, string>> = {
@@ -42,7 +44,8 @@ export class EvolutionConditionPipe implements PipeTransform {
     501065528: '[Fruit Sandwich Party Day ★]',
     501099524: '[Tarumae\'s Tour Rehearsal]',
     501067800: '[Year-End Cleaning Detail]',
-    501068800: '[Our Differences Bring Us Closer]'
+    501068800: '[Our Differences Bring Us Closer]',
+    501083524: '[Charge! Battle of the Bargain Hunters]'
   };
 
   private readonly EVENT_OUTCOME_NAMES: Record<number, Record<number, string>> = {
@@ -51,7 +54,8 @@ export class EvolutionConditionPipe implements PipeTransform {
     },
     2: {
       0: 'good outcome',
-      1: 'good outcome after selecting choice #1'
+      1: 'good outcome after selecting choice #1',
+      2: 'good outcome after selecting choice #2'
     },
     3: {
       0: 'best outcome'
